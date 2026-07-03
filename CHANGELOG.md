@@ -1,3 +1,8 @@
+# v1.16.0
+
+* add `flex_data_collection` with `send_flex_data_collection` / `as_flex_data_packets` for _Flex Data_ messages spanning multiple packets
+* add `flex_data_collector`, which reassembles _Flex Data_ messages from incoming packets
+
 # v1.15.0
 
 * add `universal_packet::has_group()` to detect groupless messages (Utility, UMP Stream)
