@@ -326,6 +326,7 @@ struct universal_packet
     constexpr packet_type type() const { return static_cast<packet_type>((data[0] >> 28u) & 0x0F); }
     constexpr size_t      size() const;
 
+    constexpr bool     has_group() const { return type() != packet_type::utility && type() != packet_type::stream; }
     constexpr group_t  group() const { return ((data[0] >> 24u) & 0x0F); }
     constexpr status_t status() const { return byte2(); }
 

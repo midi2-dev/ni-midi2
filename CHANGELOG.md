@@ -1,3 +1,7 @@
+# v1.15.0
+
+* add `universal_packet::has_group()` to detect groupless messages (Utility, UMP Stream)
+
 # v1.14.0
 
 * add `same_profile()`, which compares a Standard Defined Profile ID by bytes 1 to 3

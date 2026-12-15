@@ -23,6 +23,7 @@ struct universal_packet
     uint7_t get_byte_7bit(size_t b) const { return get_byte(b) & 0x7F; }
 
     bool has_channel() const;
+    bool has_group() const;
     channel_t channel() const;
 
     void set_type(packet_type);
@@ -45,6 +46,8 @@ struct universal_packet
 ```
 
 The `universal_packet` type provides accessors for `group`, `type`, `status`, `channel` (if applicable), individual data bytes and words. Please be aware that the `status` accessor in the `universal_packet` always provides the full status byte content, not masking the `channel` portion in Channel Voice Messages. Also be aware that some messages (like _Flex Data_) have additional status information in the packet.
+
+Utility and UMP Stream messages are groupless. Use `has_group()` to check whether a packet carries a group before evaluating `group()`.
 
 There are convienience helpers available to check the `universal_packet` against a specific type.
 

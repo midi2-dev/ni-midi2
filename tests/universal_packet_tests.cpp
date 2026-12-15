@@ -420,6 +420,62 @@ TEST_F(universal_midi_packet, channel)
 
 //-----------------------------------------------
 
+TEST_F(universal_midi_packet, has_group)
+{
+    using namespace midi;
+
+    // defined message types
+    universal_packet p0{ 0x001F1234 };
+    EXPECT_FALSE(p0.has_group());
+
+    universal_packet p1{ 0x15F12345 };
+    EXPECT_TRUE(p1.has_group());
+    EXPECT_EQ(5u, p1.group());
+
+    universal_packet p2{ 0x2CBF8765 };
+    EXPECT_TRUE(p2.has_group());
+    EXPECT_EQ(12u, p2.group());
+
+    universal_packet p3{ 0x34317F03, 0x12345678 };
+    EXPECT_TRUE(p3.has_group());
+    EXPECT_EQ(4u, p3.group());
+
+    universal_packet p4{ 0x41937788, 0x81114080 };
+    EXPECT_TRUE(p4.has_group());
+    EXPECT_EQ(1u, p4.group());
+
+    universal_packet p5{ 0x599A7788, 0x11111111, 0x22222222, 0x22222222 };
+    EXPECT_TRUE(p5.has_group());
+    EXPECT_EQ(9u, p5.group());
+
+    universal_packet pD{ 0xD7100000, 0x11111111, 0x22222222, 0x22222222 };
+    EXPECT_TRUE(pD.has_group());
+    EXPECT_EQ(7u, pD.group());
+
+    universal_packet pF{ 0xF0010101, 0x11111111, 0x22222222, 0x22222222 };
+    EXPECT_FALSE(pF.has_group());
+
+    p2.set_group(3);
+    EXPECT_TRUE(p2.has_group());
+    EXPECT_EQ(3u, p2.group());
+
+    // reserved (future) message types
+    EXPECT_TRUE(universal_packet(0x60000000).has_group());
+    EXPECT_TRUE(universal_packet(0x70000000).has_group());
+    EXPECT_TRUE(universal_packet(0x80000000).has_group());
+    EXPECT_TRUE(universal_packet(0x90000000).has_group());
+    EXPECT_TRUE(universal_packet(0xA0000000).has_group());
+    EXPECT_TRUE(universal_packet(0xB0000000).has_group());
+    EXPECT_TRUE(universal_packet(0xC0000000).has_group());
+    EXPECT_TRUE(universal_packet(0xE0000000).has_group());
+
+    static_assert(!universal_packet(0x00000000).has_group());
+    static_assert(universal_packet(0x10000000).has_group());
+    static_assert(!universal_packet(0xF0000000).has_group());
+}
+
+//-----------------------------------------------
+
 TEST_F(universal_midi_packet, reset)
 {
     using namespace midi;
