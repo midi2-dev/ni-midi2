@@ -64,15 +64,17 @@ stream_message make_function_block_discovery_message(
 
 stream_message make_function_block_info_message(
     uint7_t function_block, uint2_t direction,
-    group_t first_group, uint4_t num_groups_spanned = 1);
+    group_t first_group, uint8_t num_groups_spanned = 1);
 
 stream_message make_function_block_info_message(
     uint7_t function_block, const function_block_options&,
-    group_t first_group, uint4_t num_groups_spanned = 1);
+    group_t first_group, uint8_t num_groups_spanned = 1);
 
 stream_message make_function_block_name_message(
     packet_format, uint7_t function_block, const std::string_view& n);
 ```
+
+With the _Function Block Info_ message, `num_groups_spanned` must be in the range 1 to 16, and `first_group + num_groups_spanned` must not exceed 16.
 
 With the _Function Block Discovery_ message pass `0xFF` as `function_block` to request information for all function blocks
 or specify a function block id instead.

@@ -1,6 +1,7 @@
 # v1.15.0
 
 * add `universal_packet::has_group()` to detect groupless messages (Utility, UMP Stream)
+* fix `make_function_block_info_message()` encoding 16 Groups Spanned as 0: `num_groups_spanned` is now `uint8_t` and asserted to be in 1..16, with `first_group + num_groups_spanned` <= 16
 
 # v1.14.0
 

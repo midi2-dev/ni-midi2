@@ -395,11 +395,11 @@ constexpr stream_message make_function_block_discovery_message(uint8_t function_
 constexpr stream_message make_function_block_info_message(uint7_t function_block,
                                                           uint2_t direction,
                                                           group_t first_group,
-                                                          uint4_t num_groups_spanned = 1);
+                                                          uint8_t num_groups_spanned = 1);
 constexpr stream_message make_function_block_info_message(uint7_t function_block,
                                                           const function_block_options&,
                                                           group_t first_group,
-                                                          uint4_t num_groups_spanned = 1);
+                                                          uint8_t num_groups_spanned = 1);
 constexpr stream_message make_function_block_name_message(packet_format,
                                                           uint7_t                 function_block,
                                                           const std::string_view& n);
@@ -608,26 +608,32 @@ constexpr stream_message make_function_block_discovery_message(uint8_t function_
 }
 
 constexpr stream_message make_function_block_info_message(uint7_t function_block,
-                                                          uint4_t direction,
+                                                          uint2_t direction,
                                                           group_t first_group,
-                                                          uint4_t num_groups_spanned)
+                                                          uint8_t num_groups_spanned)
 {
     assert(function_block < 32);
     assert((direction > 0 && direction < 4));
+    assert(first_group < 16);
+    assert(num_groups_spanned >= 1 && num_groups_spanned <= 16);
+    assert(first_group + num_groups_spanned <= 16);
     stream_message m{ stream_status::function_block_info, packet_format::complete };
     m.set_byte(2, 0x80u | (function_block & 0x1F));
     m.set_byte(3, ((direction & 0x03u) << 4) | (direction & 0x03u));
     m.set_byte(4, first_group & 0xF);
-    m.set_byte(5, num_groups_spanned & 0xF);
+    m.set_byte(5, num_groups_spanned);
     return m;
 }
 
 constexpr stream_message make_function_block_info_message(uint7_t                       function_block,
                                                           const function_block_options& options,
                                                           group_t                       first_group,
-                                                          uint4_t                       num_groups_spanned)
+                                                          uint8_t                       num_groups_spanned)
 {
     assert(function_block < 32);
+    assert(first_group < 16);
+    assert(num_groups_spanned >= 1 && num_groups_spanned <= 16);
+    assert(first_group + num_groups_spanned <= 16);
     assert((options.direction > 0 && options.direction < 4));
     assert((options.midi1 < 3));
     assert((options.ui_hint < 4));
@@ -639,7 +645,7 @@ constexpr stream_message make_function_block_info_message(uint7_t               
                (((options.ui_hint ? options.ui_hint : options.direction) & 0x03u) << 4) |
                  ((options.midi1 & 0x03u) << 2) | (options.direction & 0x03u));
     m.set_byte(4, first_group & 0xF);
-    m.set_byte(5, num_groups_spanned & 0xF);
+    m.set_byte(5, num_groups_spanned);
     m.set_byte(6, options.ci_message_version);
     m.set_byte(7, options.max_num_sysex8_streams);
     return m;

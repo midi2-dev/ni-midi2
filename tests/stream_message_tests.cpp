@@ -1355,6 +1355,45 @@ TEST_F(stream_message, function_block_info)
         EXPECT_EQ(0x03u, v.ci_message_version());
         EXPECT_EQ(0u, v.max_num_sysex8_streams());
     }
+
+    // a function block spanning all 16 groups
+    {
+        const midi::stream_message m = make_function_block_info_message(0, 3, 0, 16);
+
+        EXPECT_EQ(0xF0118033u, m.data[0]);
+        EXPECT_EQ(0x00100000u, m.data[1]);
+        EXPECT_EQ(0u, m.data[2]);
+        EXPECT_EQ(0u, m.data[3]);
+
+        auto v = as_function_block_info_view(m);
+        ASSERT_TRUE(v);
+        EXPECT_EQ(0u, v->first_group());
+        EXPECT_EQ(16u, v->num_groups_spanned());
+    }
+
+    {
+        constexpr function_block_options options = {
+            true,                                     // active
+            function_block_options::direction_input,  // direction
+            function_block_options::midi1_31250,      // midi1
+            function_block_options::ui_hint_receiver, // ui_hint
+            0x02,                                     // ci_message_version
+            4                                         // max_num_sysex8_streams
+        };
+        constexpr midi::stream_message m = make_function_block_info_message(0, options, 0, 16);
+
+        static_assert(m.get_byte(5) == 16);
+
+        EXPECT_EQ(0xF0118019u, m.data[0]);
+        EXPECT_EQ(0x00100204u, m.data[1]);
+        EXPECT_EQ(0u, m.data[2]);
+        EXPECT_EQ(0u, m.data[3]);
+
+        auto v = as_function_block_info_view(m);
+        ASSERT_TRUE(v);
+        EXPECT_EQ(0u, v->first_group());
+        EXPECT_EQ(16u, v->num_groups_spanned());
+    }
 }
 
 //-----------------------------------------------
