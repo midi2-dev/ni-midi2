@@ -56,7 +56,8 @@ flex_data_message make_set_chord_message(
 ```
 
 Be aware that a single `flex_data_text_message` can hold only 12 characters, if the text is larger you have to send a sequence of packets
-using the `packet_format` mechanism (`start`, `cont`, `end`).
+using the `packet_format` mechanism (`start`, `cont`, `end`). `send_flex_data_collection` splits a long message into such a sequence,
+and `flex_data_collector` reassembles it (see [Flex Data Collection](flex_data_collection.md)).
 
 Be also aware that the `denominator` in a _Set Time Signature_ message is expressed as a negative power of two, meaning that
 `2` represents a quarter note, `3` an eights note and so on.

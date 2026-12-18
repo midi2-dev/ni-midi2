@@ -50,6 +50,8 @@ set(LibSources
     inc/midi/data_message.h
     inc/midi/extended_data_message.h
     inc/midi/flex_data_message.h
+    inc/midi/flex_data_collection.h
+    inc/midi/flex_data_collector.h src/flex_data_collector.cpp
     inc/midi/mixed_data_set.h
     inc/midi/mixed_data_set_collector.h src/mixed_data_set_collector.cpp
     inc/midi/stream_message.h
@@ -94,6 +96,8 @@ if( NIMIDI2_TESTS )
         tests/data_message_tests.cpp
         tests/extended_data_message_tests.cpp
         tests/flex_data_message_tests.cpp
+        tests/flex_data_collection_tests.cpp
+        tests/flex_data_collector_tests.cpp tests/flex_data_test_data.h
         tests/mixed_data_set_tests.cpp
         tests/mixed_data_set_test_data.cpp tests/mixed_data_set_test_data.h
         tests/mixed_data_set_collector_tests.cpp
@@ -143,6 +147,7 @@ if( NIMIDI2_EXAMPLES )
         docs/data_message.examples.cpp
         docs/extended_data_message.examples.cpp
         docs/flex_data_message.examples.cpp
+        docs/flex_data_collection.examples.cpp
         docs/mixed_data_set.examples.cpp
         docs/midi1_byte_stream.examples.cpp
         docs/midi1_channel_voice_message.examples.cpp
